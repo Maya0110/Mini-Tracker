@@ -1,0 +1,29 @@
+-include $(PWD)/rules_base
+
+# config
+DEFINES := \
+        -DPLATFORM_$(PLATFORM) \
+        -D_64BIT \
+        -DCPP_MEMORY \
+        -DHAVE_STDINT_H \
+        -D_NO_JACK_ \
+        -DSDL2 \
+        -DSDLAUDIO \
+        -DDUMMYMIDI \
+        -DFFMPEG_ENABLED
+
+SDL_CFLAGS := $(shell pkg-config sdl2 --cflags)
+SDL_LIBS := $(shell pkg-config sdl2 --libs)
+
+# optimization
+OPT_FLAGS := -O2
+INCLUDES := $(SDL_CFLAGS) -I$(PWD)/../sources
+CFLAGS := $(OPT_FLAGS) $(DEFINES) $(INCLUDES) -Wall
+CXXFLAGS := $(CFLAGS) -std=gnu++03
+LIBS := $(SDL_LIBS) -lpthread
+OUTPUT := ../lgpt-fedora
+EXTENSION := x64
+
+# build rule
+%.x64: $(OFILES)
+	$(CXX) $(LDFLAGS) -o $@ $(OFILES) $(LIBS)
